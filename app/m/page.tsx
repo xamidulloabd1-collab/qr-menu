@@ -129,7 +129,7 @@ function MenuContent() {
                     size="sm" 
                     className="rounded-full h-8 w-8 p-0 bg-primary hover:bg-primary/90"
                     onClick={() => {
-                      addItem({ dishId: dish.id!, name: dish.name, price: dish.price, image: dish.image }, restaurantId, tableId);
+                      addItem({ dishId: dish.id!, name: dish.name, price: dish.price, image: dish.image }, restaurantId, tableId || undefined);
                       toast.success(`${dish.name} savatchaga qo'shildi`);
                     }}
                   >

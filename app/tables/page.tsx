@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { db, Restaurant, Table } from "@/lib/storage/db";
 import { useRestaurantStore } from "@/stores/restaurant-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +12,6 @@ import { Plus, Trash2, Users, MapPin, QrCode } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
 
-// Vaqtinchalik interfeys (keyin DB ga qo'shamiz)
 interface RestaurantTable {
   id?: number;
   restaurantId: number;
@@ -40,21 +38,6 @@ export default function TablesPage() {
       setActiveRestaurantId(restaurants[0].id!);
     }
   }, [restaurants, activeRestaurantId]);
-
-  useEffect(() => {
-    if (!activeRestaurantId) return;
-    loadTables(activeRestaurantId);
-  }, [activeRestaurantId]);
-
-  const loadTables = async (restId: number) => {
-    try {
-      // Hozircha DB da stollar jadvali yo'q bo'lsa ham, biz local state bilan ishlaymiz.
-      // Keyingi yangilanishda DB ga qo'shiladi.
-      setTables([]);
-    } catch (error) {
-      console.error(error);
-    }
-  };
 
   const handleAddTable = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,10 +75,8 @@ export default function TablesPage() {
           <p className="text-muted-foreground">Restoran zallaridagi stollarni boshqaring.</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger asChild>
-            <Button className="bg-primary hover:bg-primary/90 text-white">
-              <Plus className="w-4 h-4 mr-2" /> Yangi stol
-            </Button>
+          <DialogTrigger className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">
+            <Plus className="w-4 h-4 mr-2" /> Yangi stol
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -112,7 +93,7 @@ export default function TablesPage() {
               </div>
               <div className="space-y-2">
                 <Label>Zona</Label>
-                <Select value={newTable.zone} onValueChange={v => setNewTable({...newTable, zone: v})}>
+                <Select value={newTable.zone} onValueChange={v => setNewTable({...newTable, zone: v ?? "Main Hall"})}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="Main Hall">Asosiy zal</SelectItem>

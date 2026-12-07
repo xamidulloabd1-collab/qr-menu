@@ -1,16 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { db } from "@/lib/storage/db";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, Save } from "lucide-react";
 
-export default function EditRestaurantPage() {
+function EditRestaurantForm() {
   const router = useRouter();
   const params = useParams();
   const id = Number(params.id);
@@ -91,7 +91,7 @@ export default function EditRestaurantPage() {
               <Label htmlFor="type">Biznes turi *</Label>
               <Select 
                 value={formData.type} 
-                onValueChange={(val) => setFormData({...formData, type: val})}
+                onValueChange={(val) => setFormData({...formData, type: val ?? "Restoran"})}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Turni tanlang" />
@@ -156,5 +156,13 @@ export default function EditRestaurantPage() {
         </Card>
       </form>
     </div>
+  );
+}
+
+export default function EditRestaurantPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center">Yuklanmoqda...</div>}>
+      <EditRestaurantForm />
+    </Suspense>
   );
 }

@@ -74,7 +74,7 @@ export default function NewRestaurantPage() {
               <Label htmlFor="type">Biznes turi *</Label>
               <Select 
                 value={formData.type} 
-                onValueChange={(val) => setFormData({...formData, type: val})}
+                onValueChange={(val) => setFormData({...formData, type: val ?? ""})}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Turni tanlang" />

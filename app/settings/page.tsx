@@ -123,7 +123,7 @@ export default function SettingsPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>Restoranni tanlang</Label>
-                <Select value={activeRestaurantId} onValueChange={handleRestaurantSelect}>
+                <Select value={activeRestaurantId} onValueChange={(val) => handleRestaurantSelect(val ?? "")}>
                   <SelectTrigger><SelectValue placeholder="Tanlang" /></SelectTrigger>
                   <SelectContent>
                     {restaurants.map(r => (

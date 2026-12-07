@@ -79,10 +79,8 @@ export default function DishesPage() {
           <p className="text-muted-foreground">Menyudagi barcha taomlar.</p>
         </div>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger asChild>
-            <Button className="bg-primary hover:bg-primary/90 text-white">
-              <Plus className="w-4 h-4 mr-2" /> Yangi taom
-            </Button>
+          <DialogTrigger className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2">
+            <Plus className="w-4 h-4 mr-2" /> Yangi taom
           </DialogTrigger>
           <DialogContent className="max-w-md">
             <DialogHeader>
@@ -117,7 +115,7 @@ export default function DishesPage() {
               
               <div className="space-y-2">
                 <Label>Kategoriya *</Label>
-                <Select value={newDish.categoryId} onValueChange={val => setNewDish({...newDish, categoryId: val})}>
+                <Select value={newDish.categoryId} onValueChange={val => setNewDish({...newDish, categoryId: val ?? ""})}>
                   <SelectTrigger><SelectValue placeholder="Tanlang" /></SelectTrigger>
                   <SelectContent>
                     {categories.map(c => (

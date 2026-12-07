@@ -16,12 +16,10 @@ export function CartDrawer({ onCheckout }: { onCheckout: () => void }) {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild>
-        <Button className="fixed bottom-6 right-6 h-14 rounded-full shadow-lg px-6 bg-primary hover:bg-primary/90 text-white z-50">
-          <ShoppingBag className="w-5 h-5 mr-2" />
-          Savatcha ({totalItems})
-          <span className="ml-4 font-bold">{total.toLocaleString()} so'm</span>
-        </Button>
+      <SheetTrigger className="fixed bottom-6 right-6 h-14 rounded-full shadow-lg px-6 bg-primary hover:bg-primary/90 text-primary-foreground z-50 inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
+        <ShoppingBag className="w-5 h-5 mr-2" />
+        Savatcha ({totalItems})
+        <span className="ml-4 font-bold">{total.toLocaleString()} so'm</span>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md flex flex-col">
         <SheetHeader>
@@ -78,7 +76,7 @@ export function CartDrawer({ onCheckout }: { onCheckout: () => void }) {
             <span className="text-primary">{total.toLocaleString()} so'm</span>
           </div>
           <Button 
-            className="w-full h-12 text-lg bg-primary hover:bg-primary/90 text-white"
+            className="w-full h-12 text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
             onClick={() => {
               setIsOpen(false);
               onCheckout();

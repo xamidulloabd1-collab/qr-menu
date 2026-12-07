@@ -5,7 +5,7 @@ import { db, Order } from "@/lib/storage/db";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Clock, Utensils, Bell, RefreshCw } from "lucide-react";
+import { CheckCircle2, Utensils, Bell, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 
 export default function WaiterPage() {
@@ -15,11 +15,9 @@ export default function WaiterPage() {
 
   const loadData = async () => {
     try {
-      // Tayyor buyurtmalar
       const ready = await db.orders.where('status').equals('ready').reverse().sortBy('createdAt');
       setReadyOrders(ready);
 
-      // Faol stollar (new, preparing, ready, completed bo'lmagan)
       const active = await db.orders
         .where('status')
         .anyOf(['new', 'preparing', 'ready'])
@@ -69,7 +67,6 @@ export default function WaiterPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
-        {/* Tayyor buyurtmalar */}
         <Card className="md:col-span-2 border-green-200 dark:border-green-900 shadow-sm">
           <CardHeader className="bg-green-50/50 dark:bg-green-950/20 border-b pb-4">
             <CardTitle className="text-green-700 dark:text-green-400 flex items-center gap-2">
@@ -108,7 +105,6 @@ export default function WaiterPage() {
           </CardContent>
         </Card>
 
-        {/* Faol stollar */}
         <Card>
           <CardHeader>
             <CardTitle>Faol stollar</CardTitle>

@@ -5,13 +5,12 @@ import { db, Order, Dish, Category } from "@/lib/storage/db";
 import { useRestaurantStore } from "@/stores/restaurant-store";
 import { calculateAnalytics, AnalyticsSummary } from "@/lib/analytics-engine";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer,
   PieChart, Pie, Cell, BarChart, Bar, Legend 
 } from "recharts";
-import { TrendingUp, ShoppingBag, DollarSign, Activity, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { TrendingUp, ShoppingBag, DollarSign, Activity, ArrowUpRight } from "lucide-react";
 
 const COLORS = ['#10B981', '#F97316', '#3B82F6', '#8B5CF6', '#EF4444'];
 
@@ -74,7 +73,6 @@ export default function AnalyticsPage() {
         </Select>
       </div>
 
-      {/* Asosiy Ko'rsatkichlar (KPI) */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -95,9 +93,7 @@ export default function AnalyticsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{analytics.totalOrders} ta</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {analytics.completedOrders} ta yakunlangan
-            </p>
+            <p className="text-xs text-muted-foreground mt-1">{analytics.completedOrders} ta yakunlangan</p>
           </CardContent>
         </Card>
         <Card>
@@ -116,17 +112,13 @@ export default function AnalyticsPage() {
             <TrendingUp className="h-4 w-4 text-green-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
-              {analytics.orderStatusDistribution.reduce((sum, item) => sum + item.value, 0)} ta
-            </div>
+            <div className="text-2xl font-bold">{analytics.orderStatusDistribution.reduce((sum, item) => sum + item.value, 0)} ta</div>
             <p className="text-xs text-muted-foreground mt-1">Barcha vaqtlardagi buyurtmalar</p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Grafiklar */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        {/* Daromad dinamikasi (Line Chart) */}
         <Card className="col-span-4">
           <CardHeader>
             <CardTitle>Daromad Dinamikasi</CardTitle>
@@ -140,7 +132,7 @@ export default function AnalyticsPage() {
                 <YAxis tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => `${v / 1000}k`} />
                 <RechartsTooltip 
                   contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
-                  formatter={(value: number) => [`${value.toLocaleString()} so'm`, 'Daromad']}
+                  formatter={(value) => [`${Number(value).toLocaleString()} so'm`, 'Daromad']}
                 />
                 <Line type="monotone" dataKey="revenue" stroke="#10B981" strokeWidth={3} dot={{ fill: '#10B981', strokeWidth: 2, r: 4 }} activeDot={{ r: 6 }} />
               </LineChart>
@@ -148,7 +140,6 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        {/* Buyurtma holatlari (Donut Chart) */}
         <Card className="col-span-3">
           <CardHeader>
             <CardTitle>Buyurtmalar Holati</CardTitle>
@@ -172,7 +163,7 @@ export default function AnalyticsPage() {
                 </Pie>
                 <RechartsTooltip 
                   contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
-                  formatter={(value: number, name: string) => [`${value} ta`, name]}
+                  formatter={(value, name) => [`${value} ta`, String(name)]}
                 />
                 <Legend verticalAlign="bottom" height={36} iconType="circle" />
               </PieChart>
@@ -180,7 +171,6 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        {/* Eng ko'p sotilgan taomlar (Bar Chart) */}
         <Card className="col-span-4">
           <CardHeader>
             <CardTitle>Eng ko'p sotilgan taomlar</CardTitle>
@@ -194,7 +184,7 @@ export default function AnalyticsPage() {
                 <YAxis type="category" dataKey="name" tickLine={false} axisLine={false} fontSize={12} width={100} />
                 <RechartsTooltip 
                   contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
-                  formatter={(value: number) => [`${value} dona`, 'Sotildi']}
+                  formatter={(value) => [`${value} dona`, 'Sotildi']}
                 />
                 <Bar dataKey="quantity" fill="#F97316" radius={[0, 4, 4, 0]} barSize={24} />
               </BarChart>
@@ -202,7 +192,6 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        {/* Kategoriyalar bo'yicha daromad (Horizontal Bar) */}
         <Card className="col-span-3">
           <CardHeader>
             <CardTitle>Kategoriyalar bo'yicha daromad</CardTitle>
@@ -216,7 +205,7 @@ export default function AnalyticsPage() {
                 <YAxis tickLine={false} axisLine={false} fontSize={12} tickFormatter={(v) => `${v / 1000}k`} />
                 <RechartsTooltip 
                   contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
-                  formatter={(value: number) => [`${value.toLocaleString()} so'm`, 'Daromad']}
+                  formatter={(value) => [`${Number(value).toLocaleString()} so'm`, 'Daromad']}
                 />
                 <Bar dataKey="value" fill="#3B82F6" radius={[4, 4, 0, 0]} />
               </BarChart>

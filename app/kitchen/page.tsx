@@ -17,18 +17,17 @@ const COLUMNS = [
 export default function KitchenPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [lastUpdate, setLastUpdate] = useState<Date>(new Date());
+  const [lastUpdate, setLastUpdate] = useState<Date | null>(null); // null qilib o'zgartirdik
 
   const loadOrders = async () => {
     try {
-      // Faqat new, preparing, ready holatlarini olish
       const activeOrders = await db.orders
         .where('status')
         .anyOf(['new', 'preparing', 'ready'])
         .reverse()
         .sortBy('createdAt');
       setOrders(activeOrders);
-      setLastUpdate(new Date());
+      setLastUpdate(new Date()); // Faqat brauzerda yangilanadi
     } catch (error) {
       console.error("Buyurtmalarni yuklashda xatolik:", error);
     } finally {
@@ -38,7 +37,6 @@ export default function KitchenPage() {
 
   useEffect(() => {
     loadOrders();
-    // Har 5 soniyada yangilash (real vaqt simulyatsiyasi)
     const interval = setInterval(loadOrders, 5000);
     return () => clearInterval(interval);
   }, []);
@@ -46,7 +44,7 @@ export default function KitchenPage() {
   const updateStatus = async (orderId: number, newStatus: Order['status']) => {
     try {
       await db.orders.update(orderId, { status: newStatus });
-      await loadOrders(); // Ro'yxatni yangilash
+      await loadOrders();
       toast.success("Buyurtma holati o'zgartirildi");
     } catch (error) {
       console.error(error);
@@ -59,7 +57,7 @@ export default function KitchenPage() {
   };
 
   const getElapsedTime = (createdAt: number) => {
-    const diff = Math.floor((Date.now() - createdAt) / 60000); // daqiqalarda
+    const diff = Math.floor((Date.now() - createdAt) / 60000);
     if (diff < 1) return "Hozir";
     return `${diff} daqiqa oldin`;
   };
@@ -78,7 +76,7 @@ export default function KitchenPage() {
         <div className="flex items-center gap-4">
           <div className="text-sm text-muted-foreground flex items-center gap-2">
             <RefreshCw className="w-4 h-4 animate-spin" />
-            {lastUpdate.toLocaleTimeString('uz-UZ')}
+            {lastUpdate ? lastUpdate.toLocaleTimeString('uz-UZ') : "Yuklanmoqda..."}
           </div>
           <Button variant="outline" onClick={loadOrders} size="sm">
             <RefreshCw className="w-4 h-4 mr-2" /> Yangilash

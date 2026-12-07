@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useRestaurantStore } from "@/stores/restaurant-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import QRCode from "qrcode";
 import { Download, QrCode, ExternalLink, Palette } from "lucide-react";
@@ -18,10 +19,13 @@ const QR_TEMPLATES = [
   { id: 'orange', name: 'Fast Food', color: '#F97316', bg: '#ffffff' },
 ];
 
-export default function QRStudioPage() {
+function QRStudioContent() {
   const { restaurants, fetchRestaurants } = useRestaurantStore();
+  const searchParams = useSearchParams();
+  const initialTable = searchParams.get('table') || "1";
+  
   const [activeRestaurantId, setActiveRestaurantId] = useState<string>("");
-  const [tableNumber, setTableNumber] = useState("1");
+  const [tableNumber, setTableNumber] = useState(initialTable);
   const [qrUrl, setQrUrl] = useState("");
   const [qrDataUrl, setQrDataUrl] = useState("");
   const [activeTemplate, setActiveTemplate] = useState(QR_TEMPLATES[0]);
@@ -84,7 +88,6 @@ export default function QRStudioPage() {
       </div>
 
       <div className="grid md:grid-cols-5 gap-6">
-        {/* Chap panel: Sozlamalar */}
         <div className="md:col-span-3 space-y-6">
           <Card>
             <CardHeader>
@@ -93,7 +96,7 @@ export default function QRStudioPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>Restoran</Label>
-                <Select value={activeRestaurantId} onValueChange={setActiveRestaurantId}>
+                <Select value={activeRestaurantId} onValueChange={(val) => setActiveRestaurantId(val ?? "")}>
                   <SelectTrigger><SelectValue placeholder="Tanlang" /></SelectTrigger>
                   <SelectContent>
                     {restaurants.map(r => (
@@ -146,7 +149,6 @@ export default function QRStudioPage() {
           </Card>
         </div>
 
-        {/* O'ng panel: Ko'rinish */}
         <div className="md:col-span-2">
           <Card className="sticky top-20 flex flex-col items-center justify-center p-6" style={{ backgroundColor: activeTemplate.bg }}>
             <div className="text-center mb-4" style={{ color: activeTemplate.color }}>
@@ -170,5 +172,13 @@ export default function QRStudioPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function QRStudioPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center">Yuklanmoqda...</div>}>
+      <QRStudioContent />
+    </Suspense>
   );
 }
